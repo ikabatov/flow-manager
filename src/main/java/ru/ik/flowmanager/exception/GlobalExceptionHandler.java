@@ -14,7 +14,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleFileStorage(FileStorageException ex) {
         log.error("Ошибка при работе с S3", ex);
-        return new ErrorResponse("Ошибка при сохранении файла");
+        return new ErrorResponse("Ошибка при работе с файловым хранилищем");
     }
 
     @ExceptionHandler(BadRequestException.class)
@@ -28,6 +28,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handleNotFound(NotFoundException ex) {
         log.warn("Файл не найден: {}", ex.getMessage());
+        return new ErrorResponse(ex.getMessage());
+    }
+
+    @ExceptionHandler(FileNotReadyException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleFileNotReady(FileNotReadyException ex) {
+        log.warn("Файл не готов к скачиванию: {}", ex.getMessage());
         return new ErrorResponse(ex.getMessage());
     }
 }

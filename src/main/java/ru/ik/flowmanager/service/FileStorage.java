@@ -1,6 +1,7 @@
 package ru.ik.flowmanager.service;
 
 import io.minio.BucketExistsArgs;
+import io.minio.GetObjectArgs;
 import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
@@ -42,6 +43,18 @@ public class FileStorage {
             return sourcePath;
         } catch (Exception ex) {
             throw new FileStorageException("Не удалось загрузить файл " + sourcePath, ex);
+        }
+    }
+
+    public byte[] download(String path) {
+        try (InputStream in = minioClient.getObject(
+                GetObjectArgs.builder()
+                        .bucket(bucket)
+                        .object(path)
+                        .build())) {
+            return in.readAllBytes();
+        } catch (Exception ex) {
+            throw new FileStorageException("Не удалось скачать файл " + path, ex);
         }
     }
 
