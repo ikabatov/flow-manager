@@ -11,6 +11,13 @@ spring:
   kafka:
     bootstrap-servers:
       - localhost:9092
+    consumer:
+      group-id: flowmanager
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.value.default.type: ru.ik.flowmanager.event.ConversionResultEvent
+        spring.json.trusted.packages: ru.ik.flowmanager.event
   jpa:
     hibernate:
       ddl-auto: validate
