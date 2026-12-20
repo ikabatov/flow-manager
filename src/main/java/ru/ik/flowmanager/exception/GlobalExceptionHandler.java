@@ -23,4 +23,11 @@ public class GlobalExceptionHandler {
         log.warn("Некорректный запрос: {}", ex.getMessage());
         return new ErrorResponse(ex.getMessage());
     }
+
+    @ExceptionHandler(NotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNotFound(NotFoundException ex) {
+        log.warn("Файл не найден: {}", ex.getMessage());
+        return new ErrorResponse(ex.getMessage());
+    }
 }
