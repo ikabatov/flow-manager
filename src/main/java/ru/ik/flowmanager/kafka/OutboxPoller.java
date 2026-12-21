@@ -2,6 +2,7 @@ package ru.ik.flowmanager.kafka;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -21,6 +22,7 @@ public class OutboxPoller {
     private final KafkaTemplate<String, String> kafkaTemplate;
 
     @Scheduled(fixedDelay = 1000)
+    @SchedulerLock(name = "outboxPoller", lockAtLeastFor = "PT1S", lockAtMostFor = "PT30S")
     public void publish() {
         List<Outbox> events = outboxRepository.findByPublishedAtIsNullOrderByCreatedAtAsc();
         for (Outbox event : events) {

@@ -30,6 +30,7 @@
 		<java.version>21</java.version>
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
 		<org.mapstruct.version>1.6.3</org.mapstruct.version>
+		<shedlock.version>7.12.0</shedlock.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -122,6 +123,16 @@
 			<groupId>org.awaitility</groupId>
 			<artifactId>awaitility</artifactId>
 			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.javacrumbs.shedlock</groupId>
+			<artifactId>shedlock-spring</artifactId>
+			<version>${shedlock.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>net.javacrumbs.shedlock</groupId>
+			<artifactId>shedlock-provider-jdbc-template</artifactId>
+			<version>${shedlock.version}</version>
 		</dependency>
 	</dependencies>
 	<dependencyManagement>
